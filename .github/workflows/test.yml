@@ -3,12 +3,7 @@
 
 name: Tests
 
-on:
-  push:
-    branches: [master]
-  pull_request:
-    branches: [master]
-  workflow_dispatch:
+on: push
 
 concurrency:
   group: test-${{ github.ref }}
@@ -19,7 +14,7 @@ permissions:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,9 +30,10 @@ jobs:
           npm run eslint
 
   compatibility:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
-    name: testing node@${{ matrix.node-version }}, valkey@${{ matrix.valkey-version }}
+    name: testing node@${{ matrix.node-version }}, valkey@${{ 
+      matrix.valkey-version }}
 
     strategy:
       matrix:
